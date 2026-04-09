@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Epilogue:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design Tokens ─────────────────────────────────────── */
+:root {
+  --font-display: 'Syne';
+  --font-body: 'Epilogue';
+  --font-mono: 'JetBrains Mono';
+
+  --void:     #03040a;
+  --surface:  #080c14;
+  --card:     #0c1120;
+  --elevated: #101828;
+
+  --green:    #00ffab;
+  --cyan:     #00c8ff;
+  --amber:    #ffb830;
+  --red:      #ff4757;
+  --violet:   #8b5cf6;
+
+  --prose:    #c8d0e0;
+  --muted:    #6b7a90;
+  --ghost:    #1e2840;
+
+  --border:   rgba(255,255,255,0.07);
+  --border-g: rgba(0,255,171,0.25);
+  --glow-g:   rgba(0,255,171,0.12);
+}
+
+/* ── Reset & Base ──────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { color-scheme: dark; }
+
+body {
+  margin: 0;
+  background: var(--void);
+  color: var(--prose);
+  font-family: var(--font-body), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar          { width: 3px; height: 3px; }
+::-webkit-scrollbar-track    { background: transparent; }
+::-webkit-scrollbar-thumb    { background: var(--ghost); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--green); }
+
+/* ── Typography Utils ──────────────────────────────────── */
+.font-display { font-family: var(--font-display), sans-serif; }
+.font-mono    { font-family: var(--font-mono), monospace; }
+
+/* ── Background Mesh ───────────────────────────────────── */
+.bg-mesh {
+  background:
+    radial-gradient(ellipse 60% 50% at 10% 40%, rgba(0,255,171,0.04) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 85% 15%, rgba(0,200,255,0.04) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 50% 90%, rgba(139,92,246,0.03) 0%, transparent 60%),
+    var(--void);
+}
+
+/* ── Scanlines overlay ─────────────────────────────────── */
+.scanlines::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0,0,0,0.04) 3px,
+    rgba(0,0,0,0.04) 4px
+  );
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* ── Glow effects ──────────────────────────────────────── */
+.glow-green  { box-shadow: 0 0 0 1px var(--border-g), 0 0 24px var(--glow-g), inset 0 0 16px rgba(0,255,171,0.03); }
+.text-green-glow { text-shadow: 0 0 18px rgba(0,255,171,0.7), 0 0 40px rgba(0,255,171,0.3); }
+.text-cyan-glow  { text-shadow: 0 0 18px rgba(0,200,255,0.7), 0 0 40px rgba(0,200,255,0.3); }
+
+/* ── Progress bar ──────────────────────────────────────── */
+.progress-bar {
+  background: linear-gradient(90deg, var(--green), var(--cyan));
+  box-shadow: 0 0 12px rgba(0,255,171,0.4);
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Waveform bars ─────────────────────────────────────── */
+.wave-bar {
+  animation: wave 1.4s ease-in-out infinite;
+  transform-origin: bottom;
+  border-radius: 2px;
+}
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.15); }
+  50%       { transform: scaleY(1); }
+}
+
+/* ── Recording pulse ───────────────────────────────────── */
+.record-pulse {
+  position: relative;
+}
+.record-pulse::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid var(--red);
+  animation: pulseRing 1.8s ease-out infinite;
+}
+@keyframes pulseRing {
+  0%   { opacity: 0.8; transform: scale(1); }
+  100% { opacity: 0;   transform: scale(1.6); }
+}
+
+/* ── Chat bubble ───────────────────────────────────────── */
+.bubble-in {
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes slideUp {
+  from { transform: translateY(14px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* ── Shimmer skeleton ──────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--ghost) 0%,
+    rgba(255,255,255,0.05) 50%,
+    var(--ghost) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s linear infinite;
+}
+
+/* ── Source highlight pulse ────────────────────────────── */
+@keyframes sourceFlash {
+  0%   { background-color: rgba(0,255,171,0.22); }
+  100% { background-color: rgba(0,255,171,0.06); }
+}
+.source-flash {
+  animation: sourceFlash 0.6s ease-out forwards;
+}
+
+/* ── Cursor blink ──────────────────────────────────────── */
+.cursor::after {
+  content: '▌';
+  color: var(--green);
+  animation: blink 0.9s step-end infinite;
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* ── Grid dot bg ───────────────────────────────────────── */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(0,255,171,0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
